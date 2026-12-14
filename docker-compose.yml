@@ -1,0 +1,47 @@
+services:
+  cinesync:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cinesync:1.4.17
+    container_name: cinesync
+    restart: unless-stopped
+    ports:
+      - "${CINESYNC_PORT:-8080}:8080"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      HLS_MAX_HEIGHT: ${HLS_MAX_HEIGHT:-1080}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-8192}
+      TRANSCODE_PRESET: ${TRANSCODE_PRESET:-veryfast}
+      TRANSCODE_THREADS: ${TRANSCODE_THREADS:-0}
+      AUTO_TRANSCODE: ${AUTO_TRANSCODE:-1}
+      H264_ENCODER: ${H264_ENCODER:-libx264}
+      HWACCEL: ${HWACCEL:-}
+      VAAPI_DEVICE: ${VAAPI_DEVICE:-/dev/dri/renderD128}
+      TRANSCODE_MODE: ${TRANSCODE_MODE:-live}
+      LIVE_SEGMENT_SECONDS: ${LIVE_SEGMENT_SECONDS:-2}
+      LIVE_MAX_SESSIONS: ${LIVE_MAX_SESSIONS:-4}
+      LIVE_IDLE_MINUTES: ${LIVE_IDLE_MINUTES:-5}
+      TRANSCODE_CACHE_TTL_HOURS: ${TRANSCODE_CACHE_TTL_HOURS:-168}
+      TRANSCODE_CACHE_MAX_GB: ${TRANSCODE_CACHE_MAX_GB:-20}
+      TRANSCODE_CACHE_SWEEP_MINUTES: ${TRANSCODE_CACHE_SWEEP_MINUTES:-60}
+      ROOM_MAX_VIEWERS: ${ROOM_MAX_VIEWERS:-8}
+      LOGIN_MAX_FAILURES: ${LOGIN_MAX_FAILURES:-5}
+      USER_ADMIN_USERNAME: ${USER_ADMIN_USERNAME:-}
+      USER_ADMIN_PASSWORD: ${USER_ADMIN_PASSWORD:-}
+      USER_ADMIN_DISPLAY_NAME: ${USER_ADMIN_DISPLAY_NAME:-}
+      USER_ADMIN_STATUS: ${USER_ADMIN_STATUS:-1}
+      SUBTITLE_ONLINE: ${SUBTITLE_ONLINE:-1}
+      SECURE_COOKIES: ${SECURE_COOKIES:-0}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    volumes:
+      - ./data:/data
+      - ./media:/media
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

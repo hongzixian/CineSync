@@ -1,0 +1,16 @@
+node_modules/
+data/
+media/
+tmp/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.pem
+*.key
+*.bak
+*.bak-*
+.preview/
+.edithere/
+.webapp-security/

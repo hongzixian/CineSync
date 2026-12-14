@@ -1,0 +1,24 @@
+{
+  "name": "cinesync",
+  "version": "1.4.17",
+  "private": true,
+  "description": "CineSync · 双人/多人同步观影 Web 应用（Docker 部署，适配 fnOS）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "vendor": "node scripts/vendor.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "hls.js": "^1.5.17",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

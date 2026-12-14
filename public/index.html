@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0a08" />
+  <meta name="description" content="CineSync 同屏影院 · 两个人同步看一部电影" />
+  <title>CineSync · 同屏影院</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="boot-splash">
+      <span class="boot-splash__mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3" />
+          <path d="m10 9.5 4.5 2.5L10 14.5v-5Z" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span class="boot-splash__text">CineSync 正在准备放映厅…</span>
+    </div>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script>
+    (function () {
+      function show(message) {
+        var el = document.querySelector('.boot-splash__text');
+        if (el) el.textContent = message;
+        document.title = message;
+      }
+      window.addEventListener('error', function (event) {
+        show('脚本错误：' + (event.message || event.error) + ' @ ' + (event.filename || '') + ':' + (event.lineno || 0));
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        show('未处理异常：' + ((event.reason && event.reason.message) || event.reason));
+      });
+    })();
+  </script>
+  <script src="/vendor/hls.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
